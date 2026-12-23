@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="uz" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Huquq AI Ustoz — @Huquq_ON</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        try { if (localStorage.getItem('HUQUQ_AI_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+        try {
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+            }
+        } catch (e) {}
+    </script>
+    <meta name="theme-color" content="#ffffff">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            green: '#10B981',
+                            lightgreen: '#34D399',
+                            darkgreen: '#059669',
+                            blue: '#0284C7',
+                            lightblue: '#38BDF8',
+                            darkblue: '#0369A1',
+                            lexred: '#DC2626',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #10B981; border-radius: 4px; }
+        .lex-news-ticker{display:flex;align-items:center;gap:0;min-width:0;overflow:hidden;background:#fff;border:1px solid #d9eee5;border-radius:18px;box-shadow:0 5px 18px rgba(15,118,80,.07);margin-bottom:18px;height:54px}
+        .lex-news-label{height:100%;display:flex;align-items:center;gap:8px;padding:0 16px;background:linear-gradient(135deg,#087f5b,#0f9f78);color:#fff;font-size:11px;font-weight:900;letter-spacing:.04em;white-space:nowrap;flex-shrink:0;z-index:1}
+        .lex-news-viewport{position:relative;overflow:hidden;flex:1;min-width:0;height:100%;display:flex;align-items:center}
+        .lex-news-track{display:flex;align-items:center;width:max-content;min-width:max-content;white-space:nowrap;will-change:transform;animation:lexNewsMove 95s linear infinite}
+        .lex-news-viewport:hover .lex-news-track{animation-play-state:paused}
+        .lex-news-item{display:inline-flex;align-items:center;gap:9px;padding:0 28px;color:#334155;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
+        .lex-news-item:before{content:'●';font-size:9px;color:#10a879}
+        .lex-news-status{font-size:10px;color:#64748b;padding:0 12px;white-space:nowrap;flex-shrink:0}
+        @keyframes lexNewsMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+        body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+        .dock{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:34px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid #d9eee5;box-shadow:0 -6px 22px rgba(15,118,80,.08)}
+        .dock-item{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;background:none;border:0;cursor:pointer}
+        .dock-circle{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+        .dock-label{font-size:11px;font-weight:800;color:#475569}
+        .dock-lib .dock-circle{background:linear-gradient(135deg,#34D399,#059669)}
+        .dock-video .dock-circle{background:linear-gradient(135deg,#A78BFA,#6D28D9)}
+        .dock-lex .dock-circle{background:linear-gradient(135deg,#F87171,#DC2626)}
+        html.dark{color-scheme:dark;--d-page:#0a1020;--d-card:#131d33;--d-inner:#0e1729}
+        html.dark, html.dark body.bg-slate-50{background-color:var(--d-page) !important;color:#e2e8f0}
+        html.dark .bg-white{background-color:var(--d-card) !important}
+        html.dark .bg-slate-50{background-color:var(--d-inner) !important}
+        .theme-ico-sun{display:none}
+        html.dark .theme-ico-sun{display:inline}
+        html.dark .theme-ico-moon{display:none}
+    </style>
+</head>
+<body class="h-full flex flex-col bg-slate-50 text-slate-800 antialiased">
+
+    <!-- AUTH SCREEN (ixtiyoriy kirish) -->
+    <div id="auth-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-emerald-50 via-teal-50 to-sky-50 flex items-center justify-center p-4 hidden">
+        <div class="max-w-md w-full bg-white rounded-3xl shadow-2xl border border-emerald-100 p-6 sm:p-8 space-y-4">
+            <div class="text-center">
+                <span class="px-3 py-1 rounded-full bg-red-600 text-white text-[10px] font-black">LEX.UZ</span>
+                <h1 class="text-2xl font-black text-slate-900 mt-2">Huquq <span class="text-red-600">AI Ustoz</span></h1>
+                <p class="text-xs text-slate-500 mt-1">Muallif: Jaxongir Choriyev • @Huquq_ON</p>
+            </div>
+            <input type="tel" id="user-contact" placeholder="90 123 45 67" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold">
+            <input type="text" id="user-name" placeholder="Ismingiz va Familiyangiz" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-semibold">
+            <button type="button" onclick="registerUser()" class="w-full py-3.5 bg-emerald-600 text-white font-bold text-sm rounded-2xl">Kirish</button>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-emerald-100 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('dashboard')">
+                <div class="w-10 h-10 rounded-2xl bg-slate-900 text-emerald-400 flex items-center justify-center font-black">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-black text-slate-900">Huquq <span class="text-red-600">AI Ustoz</span></span>
+                    <span class="block text-[10px] font-bold text-sky-600 uppercase tracking-widest">@Huquq_ON • Jaxongir Choriyev</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <button type="button" onclick="toggleTheme()" class="theme-btn min-h-10 px-3 rounded-2xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-moon theme-ico-moon"></i>
+                    <i class="fa-solid fa-sun theme-ico-sun text-amber-400"></i>
+                    <span id="theme-label">Tungi rejim</span>
+                </button>
+                <a href="https://t.me/choriyevjaxongir" target="_blank" rel="noopener" class="hidden sm:flex p-2 rounded-xl bg-sky-50 text-sky-600 text-xs font-bold items-center gap-1">
+                    <i class="fa-brands fa-telegram"></i><span>@choriyevjaxongir</span>
+                </a>
+                <a href="tel:+998777400436" class="hidden sm:flex p-2 rounded-xl bg-emerald-50 text-emerald-600 text-xs font-bold items-center gap-1">
+                    <i class="fa-solid fa-phone"></i><span>77 740 04 36</span>
+                </a>
+                <button onclick="toggleModal('profile-modal')" class="flex items-center space-x-2 px-3 py-1.5 rounded-2xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">
+                    <i class="fa-solid fa-user-shield text-emerald-600"></i>
+                    <span id="nav-user-name">Jaxongir Ch.</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- NEWS TICKER -->
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <section class="lex-news-ticker" aria-label="Lex.uz qonunchilik yangiliklari">
+            <div class="lex-news-label"><i class="fa-solid fa-bullhorn"></i><span>Qonunchilikda YANGILIKLAR:</span></div>
+            <div class="lex-news-viewport">
+                <div id="lex-news-track" class="lex-news-track">
+                    <span class="lex-news-item">Huquq AI Ustoz (@Huquq_ON) — CMS bazasidan yangiliklar yuklanmoqda...</span>
+                </div>
+            </div>
+            <a href="https://www.lex.uz/uz/" target="_blank" rel="noopener noreferrer" class="lex-news-status">Barchasi ↗</a>
+        </section>
+    </div>
+
+    <!-- MAIN -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row gap-6">
+        <aside class="w-full md:w-64 flex-shrink-0 space-y-4">
+            <nav class="bg-white rounded-3xl p-3 border border-emerald-100 shadow-sm space-y-1">
+                <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold text-xs text-white bg-gradient-to-r from-emerald-500 to-emerald-700">
+                    <i class="fa-solid fa-chart-pie w-6"></i><span>Bosh Sahifa</span>
+                </button>
+                <button onclick="switchTab('tests')" id="nav-tests" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold text-xs text-slate-600 hover:bg-emerald-50">
+                    <i class="fa-solid fa-list-check w-6"></i><span>Blok Testlar (8 ta baza)</span>
+                </button>
+                <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold text-xs text-slate-600 hover:bg-emerald-50">
+                    <i class="fa-solid fa-clone w-6"></i><span>Flesh-kartalar</span>
+                </button>
+                <button onclick="switchTab('library')" id="nav-library" class="nav-btn w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold text-xs text-slate-600 hover:bg-emerald-50">
+                    <i class="fa-solid fa-book-open w-6"></i><span>Kutubxona & Qo'llanmalar</span>
+                </button>
+                <button onclick="toggleModal('cms-modal')" class="w-full flex items-center space-x-3 px-4 py-3 rounded-2xl font-bold text-xs text-emerald-700 bg-emerald-50 hover:bg-emerald-100">
+                    <i class="fa-solid fa-sliders w-6"></i><span>Boshqaruv Paneli (CMS)</span>
+                </button>
+            </nav>
+
+            <div class="bg-white rounded-3xl p-5 border border-emerald-100 shadow-sm space-y-2.5">
+                <span class="text-[10px] font-black uppercase tracking-wider text-slate-400 block">Rasmiy Aloqa</span>
+                <a href="tel:+998777400436" class="flex items-center space-x-3 p-2.5 rounded-2xl bg-emerald-50 text-emerald-800 text-xs font-black">
+                    <i class="fa-solid fa-phone"></i><span>+998 77 740 04 36</span>
+                </a>
+                <a href="https://t.me/Huquq_ON" target="_blank" rel="noopener" class="flex items-center space-x-3 p-2.5 rounded-2xl bg-sky-50 text-sky-800 text-xs font-black">
+                    <i class="fa-brands fa-telegram"></i><span>@Huquq_ON</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="flex-1 min-w-0">
+            <div id="tab-dashboard" class="tab-content space-y-6">
+                <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+                    <span class="px-3 py-1 rounded-full bg-white/20 text-[11px] font-extrabold uppercase inline-block mb-3">Huquq AI Ustoz • CMS Faol</span>
+                    <h2 class="text-2xl sm:text-3xl font-black mb-2">Salom, <span id="dash-user-name">Jaxongir</span>! 👋</h2>
+                    <p class="text-emerald-100 text-xs sm:text-sm mb-5">8 ta Google Sheets test bazasi va markaziy boshqaruv paneli ulangan.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="switchTab('tests')" class="px-5 py-3 bg-white text-emerald-800 font-bold text-xs rounded-2xl shadow">Testlarni Ochish</button>
+                        <button onclick="toggleModal('cms-modal')" class="px-5 py-3 bg-slate-900/40 border border-white/25 font-bold text-xs rounded-2xl">Kitob / Test Qo'shish (CMS)</button>
+                    </div>
+                </div>
+                <div id="cms-guides-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+            </div>
+
+            <div id="tab-tests" class="tab-content hidden space-y-4">
+                <div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-sm">
+                    <h2 class="text-xl font-black text-slate-900 mb-4">8 ta Google Sheets Test Bazasi</h2>
+                    <div id="test-cards-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <div id="tab-flashcards" class="tab-content hidden">
+                <div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-sm text-center">
+                    <h2 class="text-lg font-black text-slate-900 mb-2">Yuridik Flesh-kartalar</h2>
+                    <p id="fc-progress" class="text-xs text-slate-500 mb-4"></p>
+                    <div id="fc-card" onclick="flipCard()" class="max-w-md mx-auto h-64 rounded-3xl border-2 border-emerald-200 bg-emerald-50/40 p-6 flex flex-col justify-center cursor-pointer shadow">
+                        <span id="fc-src" class="text-xs font-black text-emerald-700 mb-2"></span>
+                        <h3 id="fc-front" class="text-base font-extrabold text-slate-900"></h3>
+                        <p id="fc-back" class="text-xs text-slate-600 mt-3 hidden"></p>
+                    </div>
+                    <div class="flex justify-center gap-2 mt-4">
+                        <button onclick="prevCard()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">Oldingi</button>
+                        <button onclick="nextCard()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Keyingi</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-library" class="tab-content hidden space-y-4">
+                <div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-black text-slate-900">Kutubxona va Qo'llanmalar</h2>
+                        <span id="lib-count" class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-black rounded-xl">0 ta</span>
+                    </div>
+                    <div id="lib-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- PROFILE MODAL -->
+    <div id="profile-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 relative space-y-3 text-center">
+            <button onclick="toggleModal('profile-modal')" class="absolute top-4 right-4 text-slate-400"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="font-black text-slate-900 text-lg">Jaxongir Choriyev</h3>
+            <p class="text-xs text-slate-500">Huquq AI Ustoz • @Huquq_ON • @choriyevjaxongir</p>
+            <p class="text-xs font-bold text-emerald-700">+998 77 740 04 36</p>
+            <button onclick="toggleModal('profile-modal'); toggleModal('cms-modal');" class="w-full py-3 bg-emerald-600 text-white rounded-2xl text-xs font-bold">Boshqaruv Paneli (CMS)</button>
+        </div>
+    </div>
+
+    <!-- CMS MODAL -->
+    <div id="cms-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl p-6 relative space-y-3">
+            <button onclick="toggleModal('cms-modal')" class="absolute top-4 right-4 text-slate-400"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <h3 class="font-black text-slate-900 text-base">Huquq AI Ustoz — Doimiy Boshqaruv Paneli</h3>
+            <p class="text-xs text-slate-500">HTML faylga tegmasdan Google Sheets CMS ga yozing.</p>
+            <input id="cms-token" type="password" placeholder="Admin Token (Script Properties)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs">
+            <select id="cms-action" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold">
+                <option value="add_book">Kitob qo'shish (books)</option>
+                <option value="add_guide">Qo'llanma qo'shish (guides)</option>
+                <option value="add_news">Yangilik qo'shish (news)</option>
+                <option value="add_test">Test varianti qo'shish (tests)</option>
+            </select>
+            <input id="cms-title" type="text" placeholder="Sarlavha / Matn" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs">
+            <input id="cms-section" type="text" placeholder="Bo'lim / Mavzu (masalan: 8-sinf, Oson Huquq)" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs">
+            <input id="cms-url" type="url" placeholder="Google Drive PDF havolasi yoki Lex.uz URL" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs">
+            <button onclick="submitCmsItem()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold">Bazaga Saqlash</button>
+            <p id="cms-status" class="text-xs font-bold text-slate-600"></p>
+        </div>
+    </div>
+
+    <!-- TEST MODAL -->
+    <div id="test-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="bg-slate-900 text-white p-5 flex justify-between items-center">
+                <div>
+                    <span id="modal-test-category" class="text-[10px] text-emerald-400 uppercase font-black">Blok Test</span>
+                    <h3 id="modal-test-title" class="font-extrabold text-base">Test</h3>
+                </div>
+                <button onclick="toggleModal('test-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="test-modal-body" class="p-6 overflow-y-auto space-y-4">
+                <div id="current-question-num" class="text-xs font-bold text-slate-400"></div>
+                <h4 id="question-text" class="text-base font-extrabold text-slate-900"></h4>
+                <div id="options-container" class="space-y-2.5"></div>
+            </div>
+            <div class="p-4 bg-slate-50 border-t flex justify-between">
+                <button onclick="toggleModal('test-modal')" class="px-4 py-2 bg-slate-200 rounded-xl text-xs font-bold">Yopish</button>
+                <button onclick="submitAnswerAndNext()" class="px-5 py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-bold">Keyingi Savol</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM DOCK -->
+    <div class="dock">
+        <button type="button" class="dock-item dock-lib" onclick="switchTab('library')">
+            <span class="dock-circle"><i class="fa-solid fa-book-open"></i></span>
+            <span class="dock-label">Kutubxona</span>
+        </button>
+        <a class="dock-item dock-video" href="https://t.me/Huquq_ON" target="_blank" rel="noopener noreferrer">
+            <span class="dock-circle"><i class="fa-solid fa-circle-play"></i></span>
+            <span class="dock-label">@Huquq_ON</span>
+        </a>
+        <a class="dock-item dock-lex" href="https://lex.uz/" target="_blank" rel="noopener noreferrer">
+            <span class="dock-circle"><i class="fa-solid fa-scale-balanced"></i></span>
+            <span class="dock-label">Lex.uz</span>
+        </a>
+    </div>
+
+    <script>
+        const BRAND_CONFIG = {
+            appName: 'Huquq AI Ustoz',
+            author: 'Jaxongir Choriyev',
+            telegramUser: '@choriyevjaxongir',
+            channel: '@Huquq_ON',
+            phone: '+998777400436',
+            cmsApiUrl: 'https://script.google.com/macros/s/AKfycbzjwjkkuw59UiU6OFGeM1y8fA2wr6wlvrSbqsQBWo4gjvUe4yDyZLgjU1Z06qcylvKO/exec'
+        };
+
+        const toCsvUrl = (id, gid = '0') =>
+            `https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:csv&gid=${gid}`;
+
+        // Pastdan tepaga ketma-ketlik (sheet-1 .. sheet-8)
+        const SHEETS_CONFIG = {
+            'sheet-1': toCsvUrl('1mfpj3cg3k3xnopxFKVuIO_1k6gRkjOz-Uk8UD5dwA20', '0'), // Qonunchilik testlar
+            'sheet-2': toCsvUrl('1o5ahjmaqAyOeMeaP2sB5pKqIBs3C9YFhcd5UuUG4R6s', '0'), // 8-sinf umumiy
+            'sheet-3': toCsvUrl('1-I5aBaxh7V7aHLMMt5FOGkJBASyGk5ISqqX2CccWKQA', '0'), // 8-sinf 27 mavzu va atamalar
+            'sheet-4': toCsvUrl('1lKPMnIVdg6KOAU2e3_QglS6yTm9zg2Ud_3Jd4z0BVpo', '0'), // Test 8 sinf 24 mavzugacha
+            'sheet-5': toCsvUrl('10XpzmUlxuxT0v9cs7S8SpozYdu_xeHmwn65PAepavUM', '0'), // 9-sinf umumiy
+            'sheet-6': toCsvUrl('1YFQAxmEoh4IZwwkyJ4PmaHZ8QHSC2LUPcfLlrR7Zd2I', '0'), // 10-sinf umumiy
+            'sheet-7': toCsvUrl('1IxO13TGQbrW8KlyikdbU2yAphVgoLLeNvcdzNt0GapU', '0'), // 11-sinf
+            'sheet-8': toCsvUrl('1ICcOyPWQnCM1kxUL-opZ2qkOQ9V6p6Eor0Drd_nc5DQ', '0')  // Haftalik nazorat testlari
+        };
+
+        const SHEET_LABELS = [
+            { key: 'sheet-1', title: 'Qonunchilik testlar' },
+            { key: 'sheet-2', title: '8-sinf umumiy' },
+            { key: 'sheet-3', title: '8-sinf 27 mavzu va atamalar' },
+            { key: 'sheet-4', title: 'Test 8 sinf 24 mavzugacha' },
+            { key: 'sheet-5', title: '9-sinf umumiy' },
+            { key: 'sheet-6', title: '10-sinf umumiy' },
+            { key: 'sheet-7', title: '11-sinf' },
+            { key: 'sheet-8', title: 'Haftalik nazorat testlari' }
+        ];
+
+        const FLASHCARDS_DATA = [
+            { front: "O'zbekiston Respublikasida nimaning oliyligi so'zsiz tan olinadi?", back: "Konstitutsiya va qonunlarning oliyligi (15-modda).", source: 'Konstitutsiya • 15-modda' },
+            { front: "Mehnat shartnomasi necha yoshdan tuziladi?", back: "16 yoshdan (ota-ona roziligi bilan 15 yoshdan).", source: 'Mehnat Kodeksi • 118-modda' }
+        ];
+
+        let currentCardIdx = 0, isCardFlipped = false, currentQuestions = [], currentQIdx = 0;
+
+        function toggleModal(id) { document.getElementById(id)?.classList.toggle('hidden'); }
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabId)?.classList.remove('hidden');
+        }
+        function toggleTheme() {
+            const dark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('HUQUQ_AI_theme', dark ? 'dark' : 'light'); } catch (e) {}
+            const lbl = document.getElementById('theme-label');
+            if (lbl) lbl.textContent = dark ? 'Kunduzgi rejim' : 'Tungi rejim';
+        }
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            document.getElementById('fc-back')?.classList.toggle('hidden', !isCardFlipped);
+        }
+        function renderCard() {
+            const c = FLASHCARDS_DATA[currentCardIdx];
+            if (!c) return;
+            document.getElementById('fc-src').textContent = c.source;
+            document.getElementById('fc-front').textContent = c.front;
+            document.getElementById('fc-back').textContent = c.back;
+            document.getElementById('fc-progress').textContent = `${currentCardIdx + 1} / ${FLASHCARDS_DATA.length}`;
+            isCardFlipped = false;
+            document.getElementById('fc-back')?.classList.add('hidden');
+        }
+        function nextCard() { currentCardIdx = (currentCardIdx + 1) % FLASHCARDS_DATA.length; renderCard(); }
+        function prevCard() { currentCardIdx = (currentCardIdx - 1 + FLASHCARDS_DATA.length) % FLASHCARDS_DATA.length; renderCard(); }
+
+        function renderSheetCards(extraTests = []) {
+            const box = document.getElementById('test-cards-list');
+            if (!box) return;
+            const list = SHEET_LABELS.concat(extraTests);
+            box.innerHTML = list.map(s => `
+                <div class="border border-slate-200 rounded-2xl p-4 flex justify-between items-center bg-slate-50">
+                    <div>
+                        <span class="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">${s.key || 'cms'}</span>
+                        <h4 class="font-extrabold text-sm text-slate-900 mt-1">${s.title || 'Test'}</h4>
+                    </div>
+                    <button onclick="openSheetTest('${s.key || ''}', '${(s.title || 'Test').replace(/'/g, '')}', '${s.url || ''}')" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold">Boshlash</button>
+                </div>
+            `).join('');
+        }
+
+        function parseCsvRows(text) {
+            const rows = []; let row = [], cur = '', inQ = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                if (inQ) {
+                    if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+                    else if (c === '"') inQ = false;
+                    else cur += c;
+                } else if (c === '"') inQ = true;
+                else if (c === ',') { row.push(cur); cur = ''; }
+                else if (c === '\n' || c === '\r') {
+                    if (c === '\r' && text[i + 1] === '\n') i++;
+                    row.push(cur); cur = '';
+                    if (row.some(x => x.trim())) rows.push(row);
+                    row = [];
+                } else cur += c;
+            }
+            if (row.length) { row.push(cur); rows.push(row); }
+            return rows;
+        }
+
+        async function openSheetTest(key, title, directUrl = '') {
+            const url = directUrl || SHEETS_CONFIG[key];
+            document.getElementById('modal-test-category').textContent = key || 'CMS';
+            document.getElementById('modal-test-title').textContent = title;
+            currentQuestions = [];
+            currentQIdx = 0;
+            try {
+                const res = await fetch(url, { cache: 'no-store' });
+                const csv = await res.text();
+                const rows = parseCsvRows(csv).slice(1);
+                currentQuestions = rows.filter(r => r[0] && r[1]).map(r => ({
+                    q: r[0].trim(),
+                    options: [r[1], r[2], r[3], r[4]].filter(Boolean).map(x => x.trim())
+                }));
+                if (currentQuestions.length) localStorage.setItem('HUQUQ_AI_q_' + key, JSON.stringify(currentQuestions));
+            } catch (e) {
+                try {
+                    currentQuestions = JSON.parse(localStorage.getItem('HUQUQ_AI_q_' + key) || '[]');
+                } catch (_) {}
+                if (!currentQuestions.length) {
+                    currentQuestions = [{ q: "Jadval CSV o'qilmadi. Google Sheets'da 'Anyone with the link -> Viewer' yoqilganini tekshiring.", options: ['Tushundim'] }];
+                }
+            }
+            renderQuestion();
+            toggleModal('test-modal');
+        }
+
+        function renderQuestion() {
+            const q = currentQuestions[currentQIdx];
+            if (!q) return;
+            document.getElementById('current-question-num').textContent = `Savol ${currentQIdx + 1} / ${currentQuestions.length}`;
+            document.getElementById('question-text').textContent = q.q;
+            document.getElementById('options-container').innerHTML = q.options.map((o, i) => `
+                <label class="flex items-center p-3 rounded-xl border border-slate-200 text-xs font-semibold">
+                    <input type="radio" name="qopt" value="${i}" class="mr-2"> ${String.fromCharCode(65 + i)}) ${o}
+                </label>
+            `).join('');
+        }
+
+        function submitAnswerAndNext() {
+            if (currentQIdx + 1 < currentQuestions.length) { currentQIdx++; renderQuestion(); }
+            else toggleModal('test-modal');
+        }
+
+        async function loadCmsData() {
+            if (!BRAND_CONFIG.cmsApiUrl) return;
+            try {
+                const res = await fetch(BRAND_CONFIG.cmsApiUrl + '?type=all', { cache: 'no-store' });
+                const data = await res.json();
+                if (!data || data.ok === false) return;
+
+                const books = Array.isArray(data.books) ? data.books : [];
+                const guides = Array.isArray(data.guides) ? data.guides : [];
+                const libItems = books.concat(guides);
+                document.getElementById('lib-count').textContent = libItems.length + ' ta';
+                document.getElementById('lib-list').innerHTML = libItems.map(b => `
+                    <a href="${b.pdf_url || b.file_url || b.lex_url || '#'}" target="_blank" rel="noopener" class="bg-slate-50 border border-emerald-100 rounded-2xl p-4 block">
+                        <div class="font-black text-sm text-slate-900">${b.title || 'Material'}</div>
+                        <div class="text-xs text-emerald-700 mt-1">${b.section || b.topic || "Qo'llanma"} ↗</div>
+                    </a>
+                `).join('');
+
+                document.getElementById('cms-guides-preview').innerHTML = guides.slice(0, 4).map(g => `
+                    <a href="${g.file_url || '#'}" target="_blank" rel="noopener" class="bg-white border border-emerald-100 rounded-2xl p-4 shadow-sm block">
+                        <span class="text-[10px] font-black text-sky-700 bg-sky-100 px-2 py-0.5 rounded">${g.topic || "Qo'llanma"}</span>
+                        <div class="font-extrabold text-sm text-slate-900 mt-1">${g.title || 'Metodik material'}</div>
+                    </a>
+                `).join('');
+
+                if (Array.isArray(data.news) && data.news.length) {
+                    const activeNews = data.news.filter(n => n.active !== false && String(n.active).toLowerCase() !== 'false');
+                    const items = (activeNews.length ? activeNews : data.news).map(n =>
+                        `<a class="lex-news-item" href="${n.url || 'https://lex.uz'}" target="_blank" rel="noopener">${n.text || n.title || ''}</a>`
+                    ).join('');
+                    const track = document.getElementById('lex-news-track');
+                    track.innerHTML = items + items;
+                }
+
+                if (Array.isArray(data.tests) && data.tests.length) {
+                    const extra = data.tests.map(t => ({
+                        key: t.key || 'cms',
+                        title: t.title || 'CMS Test',
+                        url: t.sheet_id ? toCsvUrl(t.sheet_id, t.gid || '0') : ''
+                    }));
+                    renderSheetCards(extra);
+                }
+            } catch (e) {}
+        }
+
+        async function submitCmsItem() {
+            const st = document.getElementById('cms-status');
+            const payload = {
+                adminToken: document.getElementById('cms-token').value.trim(),
+                action: document.getElementById('cms-action').value,
+                title: document.getElementById('cms-title').value.trim(),
+                section: document.getElementById('cms-section').value.trim(),
+                url: document.getElementById('cms-url').value.trim()
+            };
+            if (!payload.adminToken || !payload.title) {
+                st.textContent = "Admin Token va sarlavhani kiriting.";
+                return;
+            }
+            st.textContent = 'Yuborilmoqda...';
+            try {
+                const res = await fetch(BRAND_CONFIG.cmsApiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                const out = await res.json();
+                st.textContent = out.ok ? "Saqlandi! Bazaga qo'shildi." : ('Xato: ' + (out.error || 'rad etildi'));
+                if (out.ok) loadCmsData();
+            } catch (e) {
+                st.textContent = "Ulanish xatosi: " + e.message;
+            }
+        }
+
+        function registerUser() {
+            const name = (document.getElementById('user-name').value || 'Jaxongir Choriyev').trim();
+            document.getElementById('nav-user-name').textContent = name;
+            document.getElementById('dash-user-name').textContent = name.split(' ')[0];
+            document.getElementById('auth-screen').classList.add('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderSheetCards();
+            renderCard();
+            loadCmsData();
+        });
+    </script>
+</body>
+</html>
